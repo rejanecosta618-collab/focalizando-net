@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro / Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fafafa;
+      --card:#ffffff;
+      --muted:#8e8e8e;
+      --accent:#0095f6;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;font-family:Inter,system-ui,Arial;background:var(--bg);margin:0;color:#111}
+    .container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .auth-card{width:360px;background:var(--card);border:1px solid #dbdbdb;border-radius:var(--radius);padding:28px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
+    .logo-text{font-size:40px;font-weight:700;color:var(--accent);margin-bottom:16px;font-family:Inter,Arial,sans-serif}
+    h1{font-weight:600;font-size:22px;margin-bottom:16px;color:#222}
+    .form{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .form input{padding:10px 12px;border:1px solid #dbdbdb;border-radius:6px;background:#fafafa;font-size:14px}
+    .btn{padding:10px;border-radius:6px;border:none;cursor:pointer;font-weight:600}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.fb{background:transparent;color:var(--accent);border:1px solid #d6e8ff}
+    .or{color:var(--muted);font-size:13px;margin:4px 0}
+    .tos{font-size:12px;color:var(--muted)}
+    .switch-box{margin-top:14px;font-size:14px;color:var(--muted)}
+    .switch-box a{color:var(--accent);text-decoration:none;font-weight:600}
+    .hidden{display:none}
+    #forgot{font-size:13px;color:var(--muted);text-decoration:none;margin-top:6px;display:inline-block}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="auth-card">
+      <div class="logo-text">Index</div>
+
+      <!-- CADASTRO -->
+      <form id="signup-form" class="form">
+        <input type="email" id="signup-email" placeholder="Celular ou e-mail" required>
+        <input type="text" id="signup-fullname" placeholder="Nome completo" required>
+        <input type="text" id="signup-username" placeholder="Nome de usuário" required>
+        <input type="password" id="signup-password" placeholder="Senha" minlength="6" required>
+        <button type="submit" class="btn primary">Cadastre-se</button>
+        <div class="or">ou</div>
+        <button type="button" class="btn fb">Continuar com Facebook</button>
+        <p class="tos">Ao se cadastrar, você concorda com os Termos e a Política de Privacidade.</p>
+      </form>
+
+      <!-- LOGIN -->
+      <form id="login-form" class="form hidden">
+        <input type="text" id="login-identifier" placeholder="Celular, e-mail ou nome de usuário" required>
+        <input type="password" id="login-password" placeholder="Senha" required>
+        <button type="submit" class="btn primary">Entrar</button>
+        <a href="#" id="forgot">Esqueceu a senha?</a>
+      </form>
+
+      <div class="switch-box">
+        <p id="switch-text">Já tem conta? <a href="#" id="show-login">Entrar</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const signupForm = document.getElementById('signup-form');
+      const loginForm = document.getElementById('login-form');
+      const showLoginLink = document.getElementById('show-login');
+      const switchText = document.getElementById('switch-text');
+
+      function showLogin(){
+        signupForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        switchText.innerHTML = 'Não tem conta? <a href=\"#\" id=\"show-signup\">Cadastre-se</a>';
+        document.getElementById('show-signup').addEventListener('click', (e)=>{e.preventDefault(); showSignup();});
+      }
+      function showSignup(){
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        switchText.innerHTML = 'Já tem conta? <a href=\"#\" id=\"show-login\">Entrar</a>';
+        document.getElementById('show-login').addEventListener('click', (e)=>{e.preventDefault(); showLogin();});
+      }
+
+      showLoginLink.addEventListener('click', (e)=>{ e.preventDefault(); showLogin(); });
+
+      signupForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const email = document.getElementById('signup-email').value.trim();
+        const fullname = document.getElementById('signup-fullname').value.trim();
+        const username = document.getElementById('signup-username').value.trim().toLowerCase();
+        const password = document.getElementById('signup-password').value;
+
+        if(!email || !username || !password) { alert('Preencha todos os campos.'); return; }
+
+        const users = JSON.parse(localStorage.getItem('usuarios_demo') || '{}');
+        if(users[username]){ alert('Esse nome de usuário já existe.'); return; }
+
+        users[username] = { email, fullname, username, password };
+        localStorage.setItem('usuarios_demo', JSON.stringify(users));
+
+        alert('Cadastro realizado com sucesso! Agora faça login.');
+        showLogin();
+        document.getElementById('login-identifier').value = username || email;
+      });
+
+      loginForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const id = document.getElementById('login-identifier').value.trim().toLowerCase();
+        const pass = document.getElementById('login-password').value;
+        const users = JSON.parse(localStorage.getItem('usuarios_demo') || '{}');
+
+        const found = Object.values(users).find(u => (u.username === id || u.email.toLowerCase() === id) && u.password === pass);
+        if(found){
+          alert('Login bem-sucedido! Bem-vindo(a), ' + found.fullname + '.');
+        } else {
+          alert('Usuário ou senha incorretos.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

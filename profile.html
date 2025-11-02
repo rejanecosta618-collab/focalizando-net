@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil - InstaClone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button onclick="goToFeed()">← Voltar</button>
+    <h2>Meu Perfil</h2>
+  </header>
+
+  <div class="profile">
+    <img id="profilePic" src="default-avatar.png" alt="Avatar" class="avatar">
+    <input type="file" id="avatarInput" hidden>
+    <button id="changePicBtn">Mudar Foto</button>
+
+    <h3 id="usernameDisplay"></h3>
+    <textarea id="bio" placeholder="Escreva sua bio..."></textarea>
+    <button id="saveProfile">Salvar Perfil</button>
+  </div>
+
+  <div id="myPosts" class="feed"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

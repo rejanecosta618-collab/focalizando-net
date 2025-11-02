@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feed - InstaClone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h2 class="logo">InstaClone</h2>
+    <input type="text" id="search" placeholder="🔍 Buscar usuários..." />
+    <button onclick="goToProfile()">Perfil</button>
+  </header>
+
+  <!-- Stories -->
+  <div class="stories-container">
+    <div class="stories" id="stories"></div>
+    <button id="addStoryBtn" class="add-story">＋</button>
+    <input type="file" id="storyInput" accept="image/*,video/*" hidden />
+  </div>
+
+  <!-- Feed -->
+  <div id="feed" class="feed"></div>
+  <button class="fab" id="postBtn">＋</button>
+  <input type="file" id="mediaInput" accept="image/*,video/*" hidden />
+
+  <!-- Reels -->
+  <h3 class="section-title">Reels</h3>
+  <div class="reels" id="reels"></div>
+  <button id="addReelBtn" class="reel-btn">＋ Reel</button>
+  <input type="file" id="reelInput" accept="video/*" hidden />
+
+  <!-- Modal de Story -->
+  <div id="storyModal" class="modal hidden">
+    <div class="modal-content" id="storyContent"></div>
+  </div>
+
+  <!-- Modal de Comentários -->
+  <div id="commentModal" class="modal hidden">
+    <div class="modal-content comments-box">
+      <h3>Comentários</h3>
+      <div id="commentList"></div>
+      <input type="text" id="commentInput" placeholder="Escreva um comentário..." />
+      <button onclick="addComment()">Enviar</button>
+      <button onclick="closeModal('commentModal')" class="close-btn">Fechar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
